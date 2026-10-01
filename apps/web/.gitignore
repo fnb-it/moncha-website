@@ -1,0 +1,17 @@
+# Next.js build output
+.next/
+out/
+
+# Dependencies
+node_modules/
+
+# Environment files
+.env*.local
+.env
+
+# Turborepo
+.turbo/
+
+# Caches
+*.tsbuildinfo
+next-env.d.ts.bak

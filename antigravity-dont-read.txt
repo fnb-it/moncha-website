@@ -1,0 +1,34 @@
+Comment for starting new project from this boiler plate Autonomous Multi-Agent Software Development Lifecycle
+
+"Read AGENTS.md, ARCHITECTURE.md, and agents/ba_po.md. 
+I want to build <describe your new app idea>. 
+Start Phase 1 by interviewing me for requirements and creating docs/prd.md using docs/PRD_TEMPLATE.md."
+
+NEW FEATURE / PHASE INITIATION	
+"Act as BA/PO agent. Follow AGENTS.md and ba_po.md to draft the requirements and user stories for 
+[Feature Description] into docs/prd.md. Include security criteria from the 20-Point Checklist."
+
+ARCHITECTURE PHASE	
+"Act as Software Architect agent. Read docs/prd.md and generate the system architecture, schemas, and API contracts in docs/architecture.md."
+
+TASK DECOMPOSITION	
+"Act as Tech Lead agent. Read docs/architecture.md and decompose the work into atomic tasks in docs/tasks.json with dependencies and acceptance criteria."
+
+ORCHESTRATOR TASK EXECUTION	
+"Act as Orchestrator. Read docs/tasks.json, find the next unblocked pending task, dispatch it to the developer agent following TDD (write tests first), and pass it through the Security Gate."
+
+RUN ALL PENDING TASKS	
+"Run the orchestrator loop on docs/tasks.json to execute all unblocked pending tasks until completion, adhering to AGENTS.md rules."
+
+
+
+
+
+
+
+
+
+
+
+
+

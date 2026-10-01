@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 85 43% 96%; /* #F7FAF0 Moncha bg */
+    --foreground: 114 39% 21%; /* #254A21 Moncha matcha */
+    --card: 0 0% 100%;
+    --card-foreground: 114 39% 21%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 114 39% 21%;
+    --primary: 79 43% 49%; /* #8EAD4E Moncha tea */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 53 79% 84%; /* #F7F0B5 Moncha cream */
+    --secondary-foreground: 114 39% 21%;
+    --muted: 85 25% 90%;
+    --muted-foreground: 114 20% 40%;
+    --accent: 73 56% 64%; /* #C1D66E Moncha jasmine */
+    --accent-foreground: 114 39% 21%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 79 30% 85%;
+    --input: 79 30% 85%;
+    --ring: 79 43% 49%;
+    --radius: 0.5rem;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    scroll-behavior: smooth;
+    color: #254A21;
+    background-color: #F7FAF0;
+  }
+
+  ::selection {
+    background-color: #8EAD4E;
+    color: #FFFFFF;
+  }
+
+  /* Custom Slim Organic Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F7FAF0;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #8EAD4E;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #254A21;
+  }
+}
+
