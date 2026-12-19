@@ -9,6 +9,7 @@ import { PRODUCTS } from "@/data/products";
 import { Product } from "@/types";
 import { Reveal } from "@/components/Reveal";
 import { ProductModal } from "@/components/ProductModal";
+import { OrganizationSchema } from "@/components/OrganizationSchema";
 import { getR2ImageUrl } from "@/lib/r2";
 import {
   ChevronDown,
@@ -27,6 +28,7 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col w-full">
+      <OrganizationSchema />
       {/* 1. HERO SECTION */}
       <section className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-moncha-matcha">
         <div className="absolute inset-0">
