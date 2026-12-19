@@ -25,6 +25,9 @@ export const metadata: Metadata = {
   },
 };
 
+// Only the locales below exist; any other first segment (e.g. /robots.txt, /abc.html) is a 404.
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return [{ locale: "vi" }, { locale: "en" }];
 }

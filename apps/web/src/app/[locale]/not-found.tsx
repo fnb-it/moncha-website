@@ -1,30 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 import { Home, ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
   const { language } = useLanguage();
-  const router = useRouter();
-  const [countdown, setCountdown] = useState(5);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCountdown((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          router.push(`/${language}`);
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, [language, router]);
 
   const isVi = language === "vi";
 
@@ -49,32 +30,9 @@ export default function NotFound() {
         {/* Description */}
         <p className="mt-4 text-sm font-story leading-relaxed text-moncha-matcha/75 sm:text-base">
           {isVi
-            ? "Đường dẫn bạn đang tìm kiếm không tồn tại hoặc đã được chuyển hướng về trang chủ."
-            : "The page you are looking for does not exist or has been moved to our home page."}
+            ? "Đường dẫn bạn đang tìm kiếm không tồn tại hoặc đã bị gỡ."
+            : "The page you are looking for does not exist or has been removed."}
         </p>
-
-        {/* Countdown notice */}
-        <div className="mt-6 rounded-md border border-moncha-matcha/15 bg-white p-4 shadow-sm">
-          <p className="text-xs sm:text-sm font-medium text-moncha-matcha/90">
-            {isVi ? (
-              <>
-                Tự động chuyển về trang chủ sau{" "}
-                <span className="inline-flex size-6 items-center justify-center rounded-full bg-moncha-matcha text-xs font-bold text-white mx-1">
-                  {countdown}
-                </span>{" "}
-                giây
-              </>
-            ) : (
-              <>
-                Redirecting to home in{" "}
-                <span className="inline-flex size-6 items-center justify-center rounded-full bg-moncha-matcha text-xs font-bold text-white mx-1">
-                  {countdown}
-                </span>{" "}
-                seconds
-              </>
-            )}
-          </p>
-        </div>
 
         {/* Action Buttons */}
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
