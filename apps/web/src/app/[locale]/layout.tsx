@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "../globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { Header } from "@/components/Header";
@@ -23,6 +24,9 @@ export const metadata: Metadata = {
     images: ["/images/products/matcha-pure.jpg"],
   },
 };
+
+// Only the locales below exist; any other first segment (e.g. /robots.txt, /abc.html) is a 404.
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   return [{ locale: "vi" }, { locale: "en" }];
@@ -53,6 +57,21 @@ export default async function LocaleLayout({
         />
       </head>
       <body className="flex min-h-screen flex-col bg-moncha-bg text-moncha-matcha selection:bg-moncha-tea selection:text-white">
+        {/* Google tag (gtag.js) */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-FX9N0B8690"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'G-FX9N0B8690');
+          `}
+        </Script>
+
         <LanguageProvider initialLocale={locale}>
           <Header />
           <main className="flex-1 w-full">{children}</main>

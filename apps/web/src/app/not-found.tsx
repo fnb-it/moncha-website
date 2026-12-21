@@ -1,30 +1,10 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { Home } from "lucide-react";
 import "./globals.css";
 
 export default function RootNotFound() {
-  const router = useRouter();
-  const [countdown, setCountdown] = useState(5);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCountdown((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          router.push("/vi");
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, [router]);
-
   return (
     <html lang="vi">
       <body className="flex min-h-screen flex-col items-center justify-center bg-moncha-bg text-moncha-matcha px-5 py-24 text-center">
@@ -42,19 +22,8 @@ export default function RootNotFound() {
           </h2>
 
           <p className="mt-4 text-sm font-story leading-relaxed text-moncha-matcha/75 sm:text-base">
-            Đường dẫn bạn đang tìm kiếm không tồn tại hoặc đã được chuyển hướng
-            về trang chủ.
+            Đường dẫn bạn đang tìm kiếm không tồn tại hoặc đã bị gỡ.
           </p>
-
-          <div className="mt-6 rounded-md border border-moncha-matcha/15 bg-white p-4 shadow-sm">
-            <p className="text-xs sm:text-sm font-medium text-moncha-matcha/90">
-              Tự động chuyển về trang chủ sau{" "}
-              <span className="inline-flex size-6 items-center justify-center rounded-full bg-moncha-matcha text-xs font-bold text-white mx-1">
-                {countdown}
-              </span>{" "}
-              giây
-            </p>
-          </div>
 
           <div className="mt-8 flex justify-center">
             <Link
